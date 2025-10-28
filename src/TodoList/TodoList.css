@@ -1,0 +1,148 @@
+ul {
+  list-style-type: none;
+  max-height: calc(100vh - 300px);
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.15s ease;
+}
+
+li:hover {
+  background-color: var(--list-hover);
+  .edit-todo-button {
+    opacity: 1;
+  }
+  .x-button,
+  .x-button::after {
+    background-color: var(--muted-text);
+  }
+}
+
+.checkmark {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--card-border);
+  border-radius: 0.3rem;
+  background-color: #ffffff;
+  cursor: pointer;
+  /* box-shadow: var(--shadow); */
+  transition: all 0.15s ease;
+}
+
+input[type="checkbox"] {
+  opacity: 0;
+  position: absolute;
+}
+
+input[type="checkbox"]:checked + .checkmark {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked + .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  width: 4px;
+  height: 10px;
+  border: 3px solid #ffffff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--light-text);
+}
+
+.edit-todo-button {
+  position: absolute;
+  right: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 0.3rem;
+  background-color: transparent;
+  cursor: pointer;
+  opacity: 0;
+  /* transition: all 0.15s ease; */
+}
+
+.edit-todo-input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  flex: 1;
+  border-width: 2px 0;
+  border-color: transparent transparent var(--card-border) transparent;
+  background-color: var(--card-bg);
+  outline: none;
+  padding: 0.3rem 0;
+}
+
+.delete-todo-button {
+  position: relative;
+  width: 23px;
+  height: 23px;
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  background-color: transparent;
+  transition: all 0.15s ease;
+}
+
+.x-button {
+  position: absolute;
+  top: 11px;
+  left: 6px;
+  width: 12px;
+  height: 2px;
+  border: none;
+  border-radius: 2px;
+  background-color: var(--input-bg);
+  transform: rotate(45deg);
+}
+
+.x-button::after {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 12px;
+  height: 2px;
+  border: none;
+  border-radius: 2px;
+  background-color: var(--input-bg);
+  transform: rotate(90deg);
+}
+
+.delete-todo-button:hover {
+  .x-button,
+  .x-button::after {
+    background-color: var(--delete-color);
+  }
+}
